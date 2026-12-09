@@ -1,0 +1,2 @@
+@props(['value', 'format' => 'D MMM YYYY'])
+@if ($value)<time datetime="{{ $value->toDateString() }}" {{ $attributes->class(['tabular whitespace-nowrap']) }}>{{ $value->isoFormat($format) }}</time>@else<span {{ $attributes->class(['text-muted']) }}>—</span>@endif

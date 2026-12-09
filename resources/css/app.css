@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ | HOMIQ design tokens — see CLAUDE.md, "Design direction".
+ | White and warm ivory surfaces, black structure, gold accents.
+ */
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+    --color-ink: #0e0e0e;
+    --color-charcoal: #1c1c1c;
+    --color-paper: #faf8f3;
+    --color-white: #ffffff;
+    --color-line: #e7e1d3;
+    --color-muted: #6b655a;
+    --color-gold: #c9a227;
+    --color-gold-soft: #f3e7c1;
+    --color-gold-ink: #7a5e0e;
+
+    /* Status tones: muted, always paired with a text label. */
+    --color-moss: #3d6b4c;
+    --color-moss-soft: #e3ede4;
+    --color-amber: #8a5a0b;
+    --color-amber-soft: #f7ead0;
+    --color-brick: #a3392b;
+    --color-brick-soft: #f6e0db;
+    --color-stone: #5e5a52;
+    --color-stone-soft: #ece9e2;
+
+    --shadow-card: 0 1px 2px rgb(14 14 14 / 0.04), 0 4px 16px -8px rgb(14 14 14 / 0.06);
+    --shadow-lift: 0 2px 4px rgb(14 14 14 / 0.05), 0 16px 40px -12px rgb(14 14 14 / 0.18);
+
+    --ease-calm: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-paper font-sans text-ink antialiased;
+        font-feature-settings: 'ss01' on;
+    }
+
+    ::selection {
+        background: var(--color-gold-soft);
+        color: var(--color-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Display serif: Fraunces with optical sizing, used for titles, figures and the wordmark. */
+    .font-display {
+        font-optical-sizing: auto;
+        letter-spacing: -0.01em;
+    }
+}
+
+/* Money, dates and anything that lines up in columns. */
+@utility tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+}
+
+/* Login facade: bed dots appear floor by floor, from the ground up. */
+@keyframes dot-in {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
